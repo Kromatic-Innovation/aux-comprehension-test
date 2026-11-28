@@ -241,6 +241,24 @@ test("model specs: prefixes win, otherwise panelist's providerOf; grok maps to x
   assert.deepEqual(parseModelSpec("google:gemini-2.5-pro"), { provider: "google", model: "gemini-2.5-pro", spec: "google:gemini-2.5-pro" });
 });
 
+test("the reader panels the docs show still span two or more providers under panelist 0.5.x's providerOf", () => {
+  // README and the API examples use these panels. panelist 0.5.0 widened its
+  // vendor table, so check that none of them collapses to one provider.
+  for (const models of [
+    ["claude-haiku-4-5", "gpt-5"],
+    ["claude-haiku-4-5", "claude-sonnet-4-6", "gpt-5"],
+  ]) {
+    const providers = new Set(models.map((m) => parseModelSpec(m).provider));
+    assert.ok(providers.size >= 2, `${models.join(",")} reaches ${[...providers].join(", ")}`);
+  }
+  // Prefix-less ids outside the bundled vendors: 0.5.x maps an unknown id to
+  // "unknown" (no client exists for it), and a `vendor/` id to its prefix.
+  assert.equal(parseModelSpec("o3").provider, "openai");
+  assert.equal(parseModelSpec("gemini-2.5-pro").provider, "google");
+  assert.equal(parseModelSpec("some-new-model").provider, "unknown");
+  assert.equal(parseModelSpec("acme/some-model").provider, "acme");
+});
+
 test("panel: personas and models zip cyclically; --readers caps it", () => {
   const panel = buildPanel({ personaIds: ["a", "b", "c", "d"], models: ["claude-haiku-4-5", "claude-sonnet-4-6", "gpt-5"] });
   assert.deepEqual(panel.map((r) => `${r.personaId}/${r.model}`), ["a/claude-haiku-4-5", "b/claude-sonnet-4-6", "c/gpt-5", "d/claude-haiku-4-5"]);

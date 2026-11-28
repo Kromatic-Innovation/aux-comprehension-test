@@ -44,7 +44,7 @@ it is no longer under active feature development:
 
 ## Install
 
-Requires Node 20 or later.
+Requires Node 22 or later.
 
 ```bash
 npm install -g aux-comprehension-test

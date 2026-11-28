@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.3.0] - unreleased
+
+### Added
+
+- None.
+
+### Changed
+
+- Node 20 is no longer supported. The package now requires Node 22 or later
+  (`engines.node` is `>=22`), the floor `panelist` 0.5.x sets. Upgrade Node
+  before installing this version
+  ([#90](https://github.com/Kromatic-Innovation/aux-comprehension-test/issues/90)).
+- `panelist` 0.5.x is now the tested version: the lockfile resolves
+  `panelist` 0.5.1 (was 0.4.2). This package does not call anything 0.5.0
+  broke, and the reader panels shown in this README still span two
+  providers under 0.5.x's wider model-to-vendor table
+  ([#90](https://github.com/Kromatic-Innovation/aux-comprehension-test/issues/90)).
+
+### Fixed
+
+- None.
+
+### Internal
+
+- CI runs on Node 22 only (Node 20 is dropped from the test matrix, and the
+  Node 20 jobs in `ci.yml` and `eval-live-panel.yml` move to 22). README and
+  CONTRIBUTING.md state Node 22 as the floor, and a provider test checks the
+  documented panels against 0.5.x's `providerOf`
+  ([#90](https://github.com/Kromatic-Innovation/aux-comprehension-test/issues/90)).
+
 ## [0.2.4] - 2026-11-28
 
 Maintenance release. The `panelist` dependency range is widened so new
