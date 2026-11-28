@@ -1,6 +1,22 @@
 # Changelog
 
-## [0.3.0] - unreleased
+## [0.3.0] - 2026-11-28
+
+Breaking release: Node 20 is dropped and `panelist` 0.5.x becomes the tested
+version. Published 0.2.4 already accepts `panelist >=0.4.2`, so a fresh
+install resolves `panelist` 0.5.1, which needs Node 22, while 0.2.4 still
+declares Node 20. This release makes the declared engine match what installs.
+No code under `src/` changed.
+
+- Breaking change: `engines.node` is now `>=22`. Node 20 is no longer
+  supported or tested.
+- Behaviour change: none in this package. `verdict.json` and the CLI summary
+  are the same as on 0.2.4, apart from the `version` field. `panelist` 0.5.x
+  is the version the tests run against.
+- Experimental surface: none added.
+- Security-relevant changes: none.
+- Upgrade steps: move to Node 22 or newer, then install the new version. No
+  flags, inputs or API calls need to change.
 
 ### Added
 
