@@ -64,9 +64,10 @@ The one runtime dependency is [panelist](https://www.npmjs.com/package/panelist)
 which supplies the persona registry and the `spawn` prompt the readers run
 through. It is **pre-1.0** and comes from the same organisation as this
 package, so the two move together. The supported range is `>=0.4.2` (from
-`package.json`): this package accepts every panelist release from 0.4.2 on,
-including a future `0.5.0`. When a panelist release breaks this package, an
-issue to update this package is filed here.
+`package.json`): this package accepts every panelist release from 0.4.2 on.
+The tested line is panelist 0.5.x (the lockfile resolves 0.5.1), which needs
+Node 22 or later. When a panelist release breaks this package, an issue to
+update this package is filed here.
 
 ## First run (no key, no spend)
 
