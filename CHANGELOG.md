@@ -1,6 +1,16 @@
 # Changelog
 
-## [0.2.4] - unreleased
+## [0.2.4] - 2026-11-28
+
+Maintenance release. The `panelist` dependency range is widened so new
+`panelist` releases install without a release here, and this is the first
+release published by the new least-privilege release workflow. No code under
+`src/` changed.
+
+- No behaviour change. No output change: `verdict.json` and the CLI summary
+  are the same as on 0.2.3, apart from the `version` field.
+- No breaking API change. No experimental surface added. To upgrade, install
+  the new version. No flags or inputs need to change.
 
 ### Added
 
@@ -25,6 +35,17 @@
   security fixes only, best effort; no new features planned), and the
   Maintainer section no longer invites feature requests
   ([#92](https://github.com/Kromatic-Innovation/aux-comprehension-test/issues/92)).
+- The release workflow is split into three least-privilege jobs: a read-only
+  job that verifies, builds, tests and packs; a publish job that holds only
+  the npm OIDC identity and publishes that exact tarball with provenance; and
+  a job that holds only `contents: write` to create the GitHub Release. The
+  publish job uses the npm bundled with Node 24 instead of installing npm
+  from the registry
+  ([#91](https://github.com/Kromatic-Innovation/aux-comprehension-test/pull/91)).
+- CI action pins bumped: `actions/upload-artifact` 7.0.2 and
+  `actions/create-github-app-token` 3.4.0
+  ([#94](https://github.com/Kromatic-Innovation/aux-comprehension-test/pull/94),
+  [#96](https://github.com/Kromatic-Innovation/aux-comprehension-test/pull/96)).
 
 ## [0.2.3] - 2026-11-22
 
