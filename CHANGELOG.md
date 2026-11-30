@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.3.1] - 2026-11-29
+
+Patch release: the `panelist` dependency floor moves from `>=0.4.2` to
+`>=0.5.0`, so installs no longer admit the untested panelist 0.4.x line.
+
+- Breaking change: none.
+- Behaviour change: none in this package's code. Installs now require
+  `panelist` `>=0.5.0`.
+- Experimental surface: none added.
+- Security-relevant changes: none.
+- Upgrade steps: install the new version. If you pinned `panelist` 0.4.x,
+  move to 0.5.x.
+
+### Added
+
+- None.
+
+### Changed
+
+- The `panelist` dependency range is raised from `>=0.4.2` to `>=0.5.0`, so
+  installs no longer admit the untested 0.4.x line. panelist 0.5.x is the
+  tested line. The top of the range stays open on purpose, so a new panelist
+  release installs without a release of this package
+  ([#104](https://github.com/Kromatic-Innovation/aux-comprehension-test/issues/104)).
+
+### Fixed
+
+- None.
+
+### Internal
+
+- `.gitignore` now ignores `.agents/` and `.codex/`, which a repo-config
+  generator writes.
+
 ## [0.3.0] - 2026-11-28
 
 Breaking release: Node 20 is dropped and `panelist` 0.5.x becomes the tested
