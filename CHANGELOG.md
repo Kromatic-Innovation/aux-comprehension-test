@@ -1,6 +1,17 @@
 # Changelog
 
-## [0.3.1] - unreleased
+## [0.3.1] - 2026-11-29
+
+Patch release: the `panelist` dependency floor moves from `>=0.4.2` to
+`>=0.5.0`, so installs no longer admit the untested panelist 0.4.x line.
+
+- Breaking change: none.
+- Behaviour change: none in this package's code. Installs now require
+  `panelist` `>=0.5.0`.
+- Experimental surface: none added.
+- Security-relevant changes: none.
+- Upgrade steps: install the new version. If you pinned `panelist` 0.4.x,
+  move to 0.5.x.
 
 ### Added
 
