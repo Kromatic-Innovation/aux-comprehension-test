@@ -1,6 +1,6 @@
 {
   "name": "aux-comprehension-test",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Blind, cross-model comprehension test for MCP tool copy: reader models teach back a tools/list payload, route realistic requests, and report confusion; graded against author-written ground truth into a cut-list and a pass/conditional/fail verdict.",
   "license": "Apache-2.0",
   "author": "Kromatic",
@@ -50,7 +50,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "panelist": ">=0.4.2"
+    "panelist": ">=0.5.0"
   },
   "engines": {
     "node": ">=22"
