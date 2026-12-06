@@ -6,6 +6,13 @@ on:
     branches: [develop, main]
   pull_request:
     branches: [develop]
+  # A merge queue on `develop` tests each batch as a `merge_group` event and
+  # waits for the required `CI Required` check on it, so this workflow must run
+  # there too. No step here reads PR-only context (`github.head_ref`,
+  # `github.event.pull_request.*`, a diff against `github.base_ref`), so none
+  # needs a merge_group guard; test/ci-merge-group-wiring.test.mjs keeps it so.
+  merge_group:
+    types: [checks_requested]
 
 permissions:
   contents: read
