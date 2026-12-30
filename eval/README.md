@@ -13,7 +13,8 @@ the copy and to catch prompt or parser drift against real providers.
 
 From the Actions tab, dispatch **Eval - Live panel**
 (`.github/workflows/eval-live-panel.yml`). It is `workflow_dispatch` only:
-never wired to `push` or `pull_request`, and never a required check.
+never wired to `push` or `pull_request`, and never a required check. The job
+runs in the `evals` GitHub environment.
 
 Inputs:
 
