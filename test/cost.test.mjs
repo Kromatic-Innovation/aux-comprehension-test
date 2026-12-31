@@ -82,6 +82,14 @@ test("priceFor reads the base id up to the first @ or a trailing 8-digit date", 
     ["a-202610011", null],
     ["a-20261002-x", null],
     ["b@a", null],
+    // An id with a line break anywhere in it is unpriced.
+    ["a@b\nc", null],
+    ["a@b\n", null],
+    ["a\n@b", null],
+    ["a@\r", null],
+    ["a@\u2028b", null],
+    ["a\u2029-20261002", null],
+    ["a-20261002\n", null],
   ];
   for (const [model, input] of cases) {
     assert.equal(priceFor(model, p)?.input ?? null, input, JSON.stringify(model));

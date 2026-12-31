@@ -29,6 +29,8 @@ test("truth: misreading lines allow any spacing and case, and keep the rest of t
     ["  -\t misreading: \t does B.  ", "does B."],
     ["- MISREADING: does B: or - Misreading: C.", "does B: or - Misreading: C."],
     ["- Misreading: does B.\r", "does B."],
+    ["- Misreading:\u2028does B.", "does B."],
+    ["- Misreading: ", ""],
   ];
   for (const [line, text] of cases) {
     assert.deepEqual(read(line), { meaning: "Does A.", misreadings: [text] }, JSON.stringify(line));

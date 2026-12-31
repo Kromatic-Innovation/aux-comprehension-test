@@ -43,6 +43,8 @@ export function loadPrices(overridePath) {
  */
 export function priceFor(model, prices) {
   if (prices[model]) return prices[model];
+  // An id is a single line; anything else is unpriced.
+  if (/[\n\r\u2028\u2029]/.test(model)) return null;
   // The base id ends at the first `@` after the first character (something must
   // follow it), or else at a trailing `-YYYYMMDD`.
   const at = model.indexOf("@", 1);
