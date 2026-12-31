@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.3.2] - unreleased
+
+### Added
+
+- None.
+
+### Changed
+
+- None.
+
+### Fixed
+
+- None.
+
+### Internal
+
+- The dated-model-id and `- Misreading:` line parsers use simpler, stricter
+  patterns, with tests for both. Results for valid input are unchanged
+  ([#124](https://github.com/Kromatic-Innovation/aux-comprehension-test/issues/124)).
+
 ## [0.3.1] - 2026-11-29
 
 Patch release: the `panelist` dependency floor moves from `>=0.4.2` to

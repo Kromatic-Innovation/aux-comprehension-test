@@ -89,7 +89,7 @@ export function parseTruth(markdown) {
       continue;
     }
     if (!current) continue;
-    const m = line.match(/^\s*-\s*Misreading:\s*(.+)$/i);
+    const m = line.match(/^\s*-\s*Misreading:(\s*\S.*|\s*.)$/i);
     if (m) tools[current].misreadings.push(m[1].trim());
     else tools[current].meaning += line + "\n";
   }
