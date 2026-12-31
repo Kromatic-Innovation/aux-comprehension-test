@@ -61,6 +61,33 @@ test("priceFor matches exact ids and dated snapshots only", () => {
   assert.equal(priceFor("gpt-4o", p), null);
 });
 
+test("priceFor reads the base id up to the first @ or a trailing 8-digit date", () => {
+  const p = { a: { input: 1, output: 1 }, "@a": { input: 2, output: 2 }, "a-20261001": { input: 3, output: 3 } };
+  const cases = [
+    ["a@b", 1],
+    ["a@b@c", 1],
+    ["a@@", 1],
+    ["a@b-20261001", 1],
+    ["a-20261002", 1],
+    ["@a@b", 2],
+    ["@a-20261002", 2],
+    ["a-20261001", 3],
+    ["a-20261001@b", 3],
+    ["a-20261001-20261002", 3],
+    ["", null],
+    ["@", null],
+    ["a@", null],
+    ["-20261001", null],
+    ["a-2026100", null],
+    ["a-202610011", null],
+    ["a-20261002-x", null],
+    ["b@a", null],
+  ];
+  for (const [model, input] of cases) {
+    assert.equal(priceFor(model, p)?.input ?? null, input, JSON.stringify(model));
+  }
+});
+
 test("an unlisted variant of a priced model refuses the run", async () => {
   const calls = { n: 0 };
   await assert.rejects(runMini({ models: ["claude-haiku-4-5", "gpt-5-pro"], calls }), (err) => err.code === "REFUSED" && /gpt-5-pro/.test(err.message));

@@ -43,8 +43,12 @@ export function loadPrices(overridePath) {
  */
 export function priceFor(model, prices) {
   if (prices[model]) return prices[model];
-  const m = model.match(/^(.+?)(-\d{8}|@.+)$/);
-  return m && prices[m[1]] ? prices[m[1]] : null;
+  // The base id ends at the first `@` after the first character (something must
+  // follow it), or else at a trailing `-YYYYMMDD`.
+  const at = model.indexOf("@", 1);
+  if (at === model.length - 1) return null;
+  const end = at === -1 ? model.search(/-\d{8}$/) : at;
+  return (end > 0 && prices[model.slice(0, end)]) || null;
 }
 
 export const approxTokens = (text) => Math.ceil(String(text).length / 4);

@@ -21,6 +21,24 @@ test("truth: one section per tool, misreadings split out, preamble ignored", () 
   assert.throws(() => parseTruth("## a\nx\n## a\ny"), /twice/);
 });
 
+test("truth: misreading lines allow any spacing and case, and keep the rest of the line", () => {
+  const read = (line) => parseTruth(`## a\nDoes A.\n${line}\n`).tools.a;
+  const cases = [
+    ["- Misreading: does B.", "does B."],
+    ["-Misreading:does B.", "does B."],
+    ["  -\t misreading: \t does B.  ", "does B."],
+    ["- MISREADING: does B: or - Misreading: C.", "does B: or - Misreading: C."],
+    ["- Misreading: does B.\r", "does B."],
+  ];
+  for (const [line, text] of cases) {
+    assert.deepEqual(read(line), { meaning: "Does A.", misreadings: [text] }, JSON.stringify(line));
+  }
+  // Anything else stays part of the meaning.
+  for (const line of ["- Misreading:", "- Misreading does B.", "* Misreading: does B.", "See - Misreading: does B."]) {
+    assert.deepEqual(read(line), { meaning: `Does A.\n${line}`, misreadings: [] }, JSON.stringify(line));
+  }
+});
+
 test("truth must cover exactly the payload's tools", () => {
   assert.throws(() => checkTruthCoverage(parseTruth("## a\nx"), P), /no ground truth for: b/);
   assert.throws(() => checkTruthCoverage(parseTruth("## a\nx\n## b\ny\n## c\nz"), P), /not in the payload: c/);
